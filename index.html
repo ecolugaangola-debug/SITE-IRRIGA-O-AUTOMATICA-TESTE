@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecoluga Angola - Soluções Agrícolas</title>
+      <link rel="icon" href="/ecoluga.png" type="image/png" sizes="500x500">
+    <style>
+      
+        /* Estilos gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #e0e0e0;
+            background-color: #000;
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Barra lateral... css e html...  */
+        .sidebar {
+            width: 280px;
+            background-color: #111;
+            padding: 1.5rem;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            border-right: 1px solid #333;
+        }
+        
+        .sidebar h2 {
+            color: #2d5a27;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid #333;
+            padding-bottom: 0.5rem;
+        }
+        
+        .sidebar-section {
+            margin-bottom: 1.5rem;
+        }
+        
+        .sidebar-section h3 {
+            color: #4a7c3a;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .sidebar ul {
+            list-style: none;
+            padding-left: 1rem;
+        }
+        
+        .sidebar li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .sidebar a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+            display: block;
+            padding: 0.3rem 0;
+        }
+        
+        .sidebar a:hover {
+            color: #2d5a27;
+        }
+        
+        /* Conteúdo principal do site...*/
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+        }
+        
+        header {
+            background-color: #05410a;
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #025709;
+        }
+        
+        header h1 {
+            font-size: 2rem;
+            color: #ffffff;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav li {
+            margin-left: 1.5rem;
+        }
+        
+        nav a {
+            color: #aaa;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: #2d5a27;
+        }
+        
+        section {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background-color: #111;
+            border-radius: 8px;
+            border: 1px solid #333;
+        }
+        
+        h2 {
+            color: #fcfcfc;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #333;
+            padding-bottom: 0.5rem;
+        }
+        
+        h3 {
+            color: #ffffff;
+            margin: 1rem 0;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+            color: #ccc;
+        }
+        
+      /* Container responsivo para o vídeo, cerve para que  o video se.... */
+.video-container {
+    width: 100%;
+    max-width: 800px;
+    margin: 1rem auto;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #333;
+    background-color: #000;
+}
+
+/* Estilos do vídeo responsivo... */
+video {
+    width: 100%;
+    height: auto;
+    display: block;
+    aspect-ratio: 16/9; /* Mantém a proporção widescreen */
+}
+
+/* Fallback para navegadores que não suportam aspect-ratio */
+@supports not (aspect-ratio: 16/9) {
+    .video-container {
+        position: relative;
+        padding-bottom: 56.25%; /* 16:9 aspect ratio */
+        height: 0;
+    }
+    
+    .video-container video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+}
+        
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border: 1px solid #333;
+        }
+        
+        form {
+            margin-top: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #ccc;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #333;
+            border-radius: 4px;
+            font-size: 1rem;
+            background-color: #222;
+            color: #e0e0e0;
+        }
+        
+        button {
+            background-color: #2d5a27;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #4a7c3a;
+        }
+        
+        footer {
+            background-color: #111;
+            color: #aaa;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 8px;
+            border: 1px solid #333;
+        }
+        
+        footer ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+        
+        footer li {
+            margin: 0 1rem;
+        }
+        
+        footer a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        footer a:hover {
+            color: #2d5a27;
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            z-index: 1000;
+            text-decoration: none;
+        }
+        
+        .services-grid, .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .service-item, .product-item {
+            padding: 1.5rem;
+            border: 1px solid #333;
+            border-radius: 8px;
+            text-align: center;
+            background-color: #1a1a1a;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        
+        .service-item:hover, .product-item:hover {
+            transform: translateY(-5px);
+            border-color: #2d5a27;
+        }
+        
+        .contact-info {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: #1a1a1a;
+            border-radius: 8px;
+            border: 1px solid #333;
+        }
+        
+        ul {
+            padding-left: 1.5rem;
+            color: #ccc;
+        }
+        
+        li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2d5a27;
+            margin-bottom: 0.5rem;
+        }
+        
+        .tagline {
+            color: #aaa;
+            font-style: italic;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                border-right: none;
+                border-bottom: 1px solid #333;
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav li {
+                margin: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- GRATUS CRR, O MEU MOMENTO DE AGIR   -->
+    <!-- Barra Lateral esquerda...-->
+     
+
+    <aside class="sidebar">
+        <div class="logo">Ecoluga Angola</div>
+        <p class="tagline">Soluções Agrícolas de Alta Performance</p>
+        
+        <div class="sidebar-section">
+            <h3>Navegação Principal</h3>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#empresa">Sobre a Empresa</a></li>
+                <li><a href="#servicos">Nossos Serviços</a></li>
+                <li><a href="#produtos">Nossos Produtos</a></li>
+                <li><a href="#tecnologia">Tecnologia</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </div>
+        
+        <div class="sidebar-section">
+            <h3>Serviços</h3>
+            <ul>
+                <li><a href="#irrigacao">Sistema de Irrigação Automático</a></li>
+                <li><a href="#precisao">Agricultura de Precisão</a></li>
+                <li><a href="#consultoria">Consultoria Agronômica</a></li>
+                <li><a href="#equipamentos">Venda de Equipamentos</a></li>
+            </ul>
+        </div>
+        
+        <div class="sidebar-section">
+            <h3>Produtos</h3>
+            <ul>
+                <li><a href="#sistemas-irrigacao">Sistemas de Irrigação</a></li>
+                <li><a href="#sensores">Sensores e Monitores</a></li>
+                <li><a href="#softwares">Softwares de Gestão</a></li>
+            </ul>
+        </div>
+        
+        <div class="sidebar-section">
+            <h3>Tecnologias</h3>
+            <ul>
+                <li><a href="#ia">Inteligência Artificial</a></li>
+                <li><a href="#sensoriamento">Sensoriamento Remoto</a></li>
+                <li><a href="#gestao">Plataformas de Gestão</a></li>
+            </ul>
+        </div>
+        
+        <div class="sidebar-section">
+            <h3>Contato Rápido</h3>
+            <ul>
+                <li><a href="tel:+24495815770">+244 958 157 70</a></li>
+                <li><a href="tel:+244929002803">+244 929 002 803</a></li>
+                <li><a href="mailto:ecoluga@gmail.com">ecoluga@gmail.com</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <!-- Conteúdo Principal E ETC...-->
+    <div class="main-content">
+        <!-- Cabeçalho , parte superior-->
+        <header>
+            <div>
+                <h1>Ecoluga Angola</h1>
+                <p>Soluções Agrícolas de Alta Performance</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#empresa">Empresa</a></li>
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#produtos">Produtos</a></li>
+                    <li><a href="#tecnologia">Tecnologia</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Vídeo  -->
+<!-- Container do Vídeo -->
+<div class="video-container">
+    <video controls muted autoplay playsinline loop>
+        <source src="projet.mp4" type="video/mp4">
+        Seu navegador não suporta o elemento de vídeo.
+    </video>
+</div>
+
+
+
+        <!-- Seção Principal -->
+        <section id="home">
+            <h2>Agricultura de Precisão e Inovação</h2>
+            <p>Oferecemos soluções tecnológicas para aumentar a produtividade e reduzir custos</p>
+            <a href="#contato"><button>Solicite um Orçamento</button></a>
+        </section>
+
+        <!-- Sobre a Empresa... -->
+        <section id="empresa">
+            <h2>Sobre a Ecoluga Angola</h2>
+            <p>A Ecoluga Angola é uma empresa especializada em soluções agrícolas de alta tecnologia. Com experiência no mercado, fornecemos equipamentos e serviços para produtores rurais que buscam melhorar seus resultados.</p>
+            <p>Nossa missão é transformar a agricultura através da tecnologia, oferecendo soluções inovadoras que aumentam a eficiência e sustentabilidade das operações agrícolas.</p>
+        </section>
+
+        <!-- Serviços , o que fazemos -->
+        <section id="servicos">
+            <h2>Nossos Serviços</h2>
+            <div class="services-grid">
+                <article class="service-item" id="irrigacao">
+                    <h3>Sistema de Irrigação Automático</h3>
+                    <img src="auto2.jpg" alt="Sistema de Irrigação Automático" width="600">
+                    <p>Serviço automático para grandes áreas agrícolas e não só.</p>
+                </article>
+                <article class="service-item" id="precisao">
+                    <h3>Agricultura de Precisão</h3>
+                    <img src="precisao.jpg" alt="Agricultura de Precisão" width="600">
+                    <p>Mapeamento, análise de solo e aplicação de insumos com tecnologia de ponta.</p>
+                </article>
+                <article class="service-item" id="consultoria">
+                    <h3>Consultoria Agronômica</h3>
+                    <img src="consul.jpg" alt="Consultoria Agronômica" width="600">
+                    <p>Acompanhamento técnico especializado para otimizar sua produção.</p>
+                </article>
+                <article class="service-item" id="equipamentos">
+                    <h3>Venda de Equipamentos</h3>
+                    <img src="venda.jpg" alt="Venda de Equipamentos" width="600">
+                    <p>Distribuição de equipamentos agrícolas de alta qualidade e tecnologia.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Produtos -->
+        <section id="produtos">
+            <h2>Nossos Produtos</h2>
+            <div class="products-grid">
+                <article class="product-item" id="sistemas-irrigacao">
+                    <h3>Sistema de Irrigação Automático</h3>
+                    <p>Equipamentos de Irrigação para diferentes necessidades e tamanhos de propriedade.</p>
+                </article>
+                <article class="product-item" id="sensores">
+                    <h3>Sensores e Monitores</h3>
+                    <p>Tecnologia para coleta de dados e monitoramento em tempo real da lavoura.</p>
+                </article>
+                <article class="product-item" id="softwares">
+                    <h3>Softwares de Gestão</h3>
+                    <p>Soluções digitais para gestão integrada da propriedade rural.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Tecnologia -->
+        <section id="tecnologia">
+            <h2>Tecnologia e Inovação</h2>
+            <p>Na Ecoluga Angola, investimos constantemente em pesquisa e desenvolvimento para trazer as soluções mais avançadas para o campo. Nossas tecnologias incluem:</p>
+            <ul>
+                <li id="ia">Sistemas de irrigação automáticos para aplicação precisa</li>
+                <li id="sensoriamento">Análise de dados por inteligência artificial</li>
+                <li>Sensoriamento remoto para monitoramento de culturas</li>
+                <li id="gestao">Plataformas digitais para gestão integrada</li>
+            </ul>
+        </section>
+
+        <!-- Contato -->
+        <section id="contato">
+            <h2>Entre em Contato</h2>
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="nome">Nome:</label>
+                    <input type="text" id="nome" name="nome" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">E-mail:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="telefone">Telefone:</label>
+                    <input type="tel" id="telefone" name="telefone">
+                </div>
+                <div class="form-group">
+                    <label for="mensagem">Mensagem:</label>
+                    <textarea id="mensagem" name="mensagem" rows="5" required></textarea>
+                </div>
+                <button type="submit">Enviar Mensagem por WhatsApp</button>
+            </form>
+
+            <div class="contact-info">
+                <h3>Informações de Contato</h3>
+                <p>Telefone: +244 958 157 706 / +244 929 002 803</p>
+                <p>E-mail: ecoluga@gmail.com</p>
+            </div>
+        </section>
+
+        <!-- Rodapé -->
+        <footer>
+            <div>
+                <p>&copy; 2025 Ecoluga Angola - Todos os direitos reservados</p>
+                <p>Desenvolvido com tecnologia para o agronegócio</p>
+            </div>
+            <div>
+                <p>Siga-nos nas redes sociais:</p>
+                <ul>
+                    <li><a href="https://www.facebook.com/profile.php?id=61584427714463">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                    <li><a href="#">YouTube</a></li>
+                </ul>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Botão flutuante do WhatsApp -->
+    <a href="https://wa.me/244958157706?text=Olá,%20gostaria%20de%20mais%20informações%20sobre%20os%20serviços%20da%20Ecoluga%20Angola" 
+       class="whatsapp-float" target="_blank">
+       📱
+    </a>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Coletar dados do formulário
+            const nome = document.getElementById('nome').value;
+            const email = document.getElementById('email').value;
+            const telefone = document.getElementById('telefone').value;
+            const mensagem = document.getElementById('mensagem').value;
+            
+            // Formatar mensagem para WhatsApp...
+            const texto = `Olá, sou ${nome}. Gostaria de mais informações sobre os serviços da Ecoluga Angola.%0A%0A*Meus dados:*%0A- Email: ${email}%0A- Telefone: ${telefone}%0A%0A*Minha mensagem:*%0A${mensagem}`;
+            
+            // Número de WhatsApp (Angola)...
+            const numero = '244958157706';
+            
+            //URL do WhatsApp...
+            const url = `https://wa.me/${numero}?text=${texto}`;
+            
+            // Abrir WhatsApp em nova aba...
+            window.open(url, '_blank');
+            
+            // Limpar formulário...
+            document.getElementById('contactForm').reset();
+            
+            // Mensagem de confirmação...
+            alert('Obrigado! Sua mensagem será enviada para o WhatsApp. Por favor, confirme o envio.');
+        });
+        
+        // Suavizar rolagem para âncoras , e em geral...
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 20,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
